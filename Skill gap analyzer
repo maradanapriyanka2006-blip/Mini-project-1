@@ -1,0 +1,48 @@
+# Skill Gap Analyzer
+
+# Dictionary containing required skills for different roles
+career_skills = {
+    "python developer": ["Python", "OOP", "SQL", "Git", "Django", "Flask"],
+    "data analyst": ["Python", "SQL", "Excel", "Power BI", "Statistics"],
+    "web developer": ["HTML", "CSS", "JavaScript", "Python", "Django"],
+    "data scientist": ["Python", "Machine Learning", "Statistics", "Pandas", "NumPy"],
+    "java developer": ["Java", "OOP", "SQL", "Spring Boot", "Git"]
+}
+
+print("=== Skill Gap Analyzer ===")
+
+# Get career goal from user
+career = input("\nEnter your career goal: ").lower()
+
+# Check if career exists
+if career in career_skills:
+
+    # Get user's current skills
+    user_skills = input("Enter your current skills (comma separated): ")
+
+    # Convert input into a list and remove extra spaces
+    user_skills = [skill.strip().lower() for skill in user_skills.split(",")]
+
+    required_skills = [skill.lower() for skill in career_skills[career]]
+
+    # Find missing skills
+    missing_skills = []
+
+    for skill in required_skills:
+        if skill not in user_skills:
+            missing_skills.append(skill)
+
+    print("\n--- Analysis Result ---")
+    print("Career Goal:", career.title())
+    print("Required Skills:", ", ".join(career_skills[career]))
+    print("Your Skills:", ", ".join(user_skills))
+
+    if len(missing_skills) == 0:
+        print("\nCongratulations! You have all the required skills.")
+    else:
+        print("\nSkills you need to learn:")
+        for skill in missing_skills:
+            print("-", skill.title())
+
+else:
+    print("\nSorry! Career goal not found in the system.")
